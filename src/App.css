@@ -1,0 +1,231 @@
+@keyframes statusPulse {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  color: #f5f7ff;
+  background: radial-gradient(
+    circle at top,
+    rgba(26, 42, 78, 0.85),
+    #05060a 60%
+  );
+}
+
+.controls-panel {
+  width: 340px;
+  max-width: 100%;
+  padding: 1.5rem;
+  background: rgba(10, 14, 25, 0.92);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+}
+
+.panel-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.panel-header p {
+  margin: 0.2rem 0 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.control-group.horizontal {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.control-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.controls-panel label {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.controls-panel select,
+.controls-panel input[type="file"],
+.controls-panel input[type="range"],
+.controls-panel input[type="color"],
+.controls-panel button {
+  font: inherit;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(20, 28, 46, 0.85);
+  color: inherit;
+  padding: 0.45rem 0.6rem;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+
+.controls-panel input[type="range"] {
+  accent-color: #7fb4ff;
+  padding: 0;
+}
+
+.controls-panel input[type="color"] {
+  padding: 0;
+  border: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: transparent;
+}
+
+.controls-panel button:hover,
+.controls-panel select:hover,
+.controls-panel input[type="file"]:hover {
+  border-color: rgba(127, 180, 255, 0.6);
+  transform: translateY(-1px);
+}
+
+.controls-panel button:active {
+  transform: translateY(0);
+}
+
+.help-text {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.85rem;
+}
+
+.help-details summary {
+  cursor: pointer;
+  color: rgba(127, 180, 255, 0.85);
+}
+
+.help-details pre {
+  margin: 0;
+  padding: 0.75rem;
+  background: rgba(12, 18, 30, 0.85);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  overflow-x: auto;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.metadata {
+  background: rgba(13, 20, 33, 0.7);
+  border-radius: 10px;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.metadata h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(127, 180, 255, 0.85);
+}
+
+.metadata ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.metadata strong {
+  color: rgba(255, 255, 255, 0.85);
+  margin-right: 0.25rem;
+}
+
+.render-note {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+}
+
+.viewer-panel {
+  position: relative;
+  flex: 1;
+  background: #02030a;
+  display: flex;
+  flex-direction: column;
+}
+
+.viewer-canvas {
+  flex: 1;
+  min-height: 0;
+}
+
+.viewer-panel canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.status-bar {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: rgba(12, 18, 30, 0.85);
+  border: 1px solid rgba(127, 180, 255, 0.25);
+  font-size: 0.9rem;
+  pointer-events: none;
+  animation: statusPulse 4s ease-in-out infinite;
+}
+
+.status-ready {
+  border-color: rgba(104, 255, 175, 0.4);
+  color: rgba(204, 255, 229, 0.9);
+}
+
+.status-loading {
+  border-color: rgba(127, 180, 255, 0.55);
+  color: rgba(210, 230, 255, 0.95);
+}
+
+.status-error {
+  border-color: rgba(255, 140, 140, 0.5);
+  color: rgba(255, 205, 205, 0.95);
+}
+
+.status-idle {
+  opacity: 0.8;
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .controls-panel {
+    width: 100%;
+    max-height: 45vh;
+  }
+
+  .viewer-panel {
+    min-height: 55vh;
+  }
+}
